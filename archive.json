@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T00:24:23.715962+00:00",
+  "timestamp": "2026-11-29T00:27:08.878293+00:00",
   "repo": "altanai/draft-altanai-moq-relay-geocode",
   "labels": [
     {
@@ -111,6 +111,22 @@
       "body": "## Motivation\n\nSovereign deployments and geofencing need a peer to identify the relay it connected to and evaluate that relay jurisdiction before media is routed. The current draft mixes static identity and changing metrics, and its identity example combines multiple geocode forms.\n\n## Desired outcome\n\nSpecify a relay-only `GEOCODE_IDENTITY` Setup Option with a stable relay ID, exactly one primary geocode representation, explicit jurisdiction fields, and a stated location precision. Clarify that each relay advertises only its own claim and that the claim requires an operator trust process for compliance use.\n\n## Reason for the change\n\nA direct peer needs the relay jurisdiction during session setup; a controller needs trustworthy jurisdiction claims to reject routes that cross a prohibited boundary. Dynamic metrics need a refreshable track rather than setup-time values.\n\nThis issue is recreated under the `altanai` GitHub account to replace the original issue opened from a different account.",
       "createdAt": "2026-11-26T00:02:40Z",
       "updatedAt": "2026-11-26T00:02:40Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 9,
+      "id": "I_kwDORivzhc8AAAABimWP_Q",
+      "title": "Clarify geocode trust and relay geofence enforcement",
+      "url": "https://github.com/altanai/draft-altanai-moq-relay-geocode/issues/9",
+      "state": "OPEN",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "The draft needs a Security Considerations section that explains which decisions belong to the authorization layer, how to check an advertised relay geocode for plausibility, and what a client does when a relay fails to honor its geographic policy. This matters for sovereign deployments and strict geofences.\n\n### Authorization belongs to the layer that manages access\n\nLeave authorization for sessions, tracks, and diagnostic data to the existing MOQT, application, or deployment authorization layer that governs that resource. Authorization policy, credentials, and token validation are outside this draft\u2019s scope. Treat geocode and path telemetry as policy inputs. [MOQT authorization](https://datatracker.ietf.org/doc/html/draft-ietf-moq-transport-23#section-15.3)\n\n### Cross-check geocode against SRTT on each hop\n\nCompare locally measured QUIC smoothed round-trip time (SRTT) on an adjacent hop with the separation implied by the relay\u2019s advertised geocode and a known local location, allowing for the precision of both locations. Flag a latency below a conservative propagation bound as an inconsistency to investigate. Routing, queueing, and ACK timing affect the estimate, and telemetry reported by an untrusted relay has limited evidentiary value. A plausible SRTT leaves physical location and jurisdiction unverified. Use independently trusted deployment information to establish those facts. Missing or stale measurements make the check inconclusive. [RFC 9002, Section 5](https://www.rfc-editor.org/rfc/rfc9002.html#section-5)\n\n### Describe a relay ignoring or violating policy\n\nInclude the case where a legacy relay silently ignores an unknown geocode intent SETUP option. A successful SETUP leaves acceptance unconfirmed. For a strict geofence, require explicit acceptance from a relay trusted to enforce it, or equivalent assurance from the deployment, before sending protected media or issuing routing requests that could violate policy. If acceptance or route eligibility remains unknown, fail closed or select a relay known to satisfy the policy. If evidence later shows a violation, stop the affected operation and reapply the policy before following a handover or redirect. Document advisory proximity preferences separately. [MOQT SETUP](https://datatracker.ietf.org/doc/html/draft-ietf-moq-transport-23#section-9.1)\n\nRelated work is tracked in #2 (geofence intent and handover), #3 (per-hop metrics), and #5 (relay location and jurisdiction claims).",
+      "createdAt": "2026-11-26T00:45:03Z",
+      "updatedAt": "2026-11-26T00:45:03Z",
       "closedAt": null,
       "comments": []
     }
