@@ -3,7 +3,7 @@
 
 
 moq                                                             A. Bisht
-Internet-Draft                                              Cisco Meraki
+Internet-Draft                                             Cisco Systems
 Intended status: Standards Track                                T. Evens
 Expires: 5 February 2027                                           Cisco
                                                            4 August 2026
@@ -680,7 +680,7 @@ Acknowledgments
 Authors' Addresses
 
    Altanai Bisht
-   Cisco Meraki
+   Cisco Systems
    Email: albisht@cisco.com
 
 
